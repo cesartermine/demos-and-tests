@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beta Tag — Cash Pilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --surface-page:        #f7f8f8;
+      --surface-sidebar:     #f7f8f8;
+      --surface-base:        #ffffff;
+      --surface-soft:        #edeef1;
+      --border-soft:         #d8dbdf;
+      --content-strong:      #25272c;
+      --content-medium:      #6b7280;
+      --content-secondary:   #555249;
+      --content-placeholder: #9ca3af;
+
+      --avatar-bg:           #7c6aee;
+      --avatar-text:         #ffffff;
+
+      --radius-8:   7px;
+      --radius-full: 999px;
+      --font: 'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--content-strong);
+      background: var(--surface-page);
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* ─── Sidebar ───────────────────────────────────────────── */
+    .sidebar {
+      width: 203px;
+      min-width: 203px;
+      background: var(--surface-sidebar);
+      border-right: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    /* Logo */
+    .sidebar-logo {
+      padding: 14px 17.5px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--content-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    /* Account */
+    .sidebar-account {
+      padding: 4px 10.5px 0;
+    }
+
+    .account-button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5.25px 7px;
+      border-radius: var(--radius-8);
+      cursor: pointer;
+      width: 100%;
+      transition: background 100ms ease;
+    }
+
+    .account-button:hover { background: var(--surface-soft); }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-full);
+      background: var(--avatar-bg);
+      color: var(--avatar-text);
+      font-size: 10.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .account-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .account-company {
+      font-size: 12.25px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--content-strong);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .account-user {
+      font-size: 10.5px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--content-medium);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--content-medium);
+    }
+
+    .icon svg { width: 14px; height: 14px; }
+
+    /* Create button */
+    .sidebar-create {
+      padding: 8px 10.5px 4px;
+    }
+
+    .create-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      background: var(--surface-base);
+      border: 1px solid var(--border-soft);
+      color: var(--content-strong);
+      font-size: 16px;
+      font-weight: 300;
+      cursor: pointer;
+      transition: background 100ms ease;
+      line-height: 1;
+    }
+
+    .create-btn:hover { background: var(--surface-soft); }
+
+    /* Nav */
+    .sidebar-nav {
+      flex: 1;
+      padding: 3.5px 10.5px 10.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10.5px;
+      padding: 7px 7px 7px 10.5px;
+      border-radius: var(--radius-8);
+      cursor: pointer;
+      font-size: 12.25px;
+      font-weight: 600;
+      line-height: 17.5px;
+      color: var(--content-strong);
+      transition: background 100ms ease;
+    }
+
+    .nav-item:hover { background: var(--surface-soft); }
+
+    .nav-item-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--content-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-item-icon svg { width: 14px; height: 14px; }
+
+    .nav-item-label { flex: 1; min-width: 0; }
+
+    .nav-chevron {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--content-medium);
+      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    /* Sub-items */
+    .nav-sub-wrapper {
+      display: grid;
+      grid-template-rows: 1fr;
+      transition: grid-template-rows 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .nav-sub-wrapper.collapsed {
+      grid-template-rows: 0fr;
+    }
+
+    .nav-sub-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75px;
+      overflow: hidden;
+    }
+
+    .nav-sub-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5.25px 5.25px 5.25px 35px;
+      border-radius: var(--radius-8);
+      cursor: pointer;
+      font-size: 12.25px;
+      font-weight: 600;
+      line-height: 17.5px;
+      color: var(--content-strong);
+      transition: background 100ms ease;
+    }
+
+    .nav-sub-item:hover { background: var(--surface-soft); }
+
+    .nav-sub-item.active {
+      background: var(--surface-soft);
+      align-items: flex-start;
+    }
+
+    .nav-sub-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Active: reveal full label on two lines */
+    .nav-sub-item.active .nav-sub-label {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+    }
+
+    /* Chevron rotation */
+    .nav-chevron {
+      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .nav-item.open .nav-chevron { transform: rotate(180deg); }
+    .nav-item.active { background: var(--surface-soft); }
+
+    /* Lumen DS — Tag / Subtle / Purple / Xsmall */
+    .badge-nav,
+    .badge-page {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+      letter-spacing: 0;
+      flex-shrink: 0;
+      white-space: nowrap;
+      background: #f6f5fd;
+      color: #6c41c0;
+      border: 1px solid #e0dcf8;
+      animation: badge-in 300ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+
+    @keyframes badge-in {
+      from { opacity: 0; transform: scale(0.80); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .badge-nav, .badge-page { animation: none; }
+    }
+
+    /* ─── Main ──────────────────────────────────────────────── */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-base);
+      overflow: hidden;
+    }
+
+    .page {
+      flex: 1;
+      padding: 40px 48px;
+      overflow-y: auto;
+    }
+
+    /* ─── Page header ───────────────────────────────────────── */
+    .page-header {
+      margin-bottom: 28px;
+    }
+
+    .page-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .page-title {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--content-strong);
+      letter-spacing: -0.3px;
+      animation: title-in 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+
+    .badge-page {
+      animation-delay: 80ms;
+    }
+
+    @keyframes title-in {
+      from { opacity: 0; transform: translateX(-6px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-title { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Sidebar ──────────────────────────────────────────── -->
+  <aside class="sidebar" aria-label="Navigation">
+
+    <div class="sidebar-logo">Cash Pilot</div>
+
+    <div class="sidebar-account">
+      <div class="account-button" role="button" tabindex="0">
+        <div class="avatar">AB</div>
+        <div class="account-info">
+          <span class="account-company">Company_name</span>
+          <span class="account-user">User_name</span>
+        </div>
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M7 9l5-5 5 5M7 15l5 5 5-5"/>
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <div class="sidebar-create">
+      <div class="create-btn" role="button" tabindex="0" aria-label="Create new">+</div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <div class="nav-item" data-id="overview" role="button" tabindex="0">
+        <span class="nav-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+        </span>
+        <span class="nav-item-label">Overview</span>
+      </div>
+
+      <div class="nav-item" data-id="invoicing" data-toggle="invoicing" role="button" tabindex="0">
+        <span class="nav-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/>
+            <path d="M14 2v6h6M8 12h8M8 16h5"/>
+          </svg>
+        </span>
+        <span class="nav-item-label">Invoicing</span>
+        <span class="nav-chevron icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </div>
+
+      <div class="nav-item" data-id="expenses" data-toggle="expenses" role="button" tabindex="0">
+        <span class="nav-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="1" y="4" width="22" height="16" rx="2"/>
+            <path d="M1 10h22"/>
+          </svg>
+        </span>
+        <span class="nav-item-label">Expenses</span>
+        <span class="nav-chevron icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </div>
+
+      <div class="nav-item open" data-id="banking" data-toggle="banking" role="button" tabindex="0">
+        <span class="nav-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+            <path d="M9 22V12h6v10"/>
+          </svg>
+        </span>
+        <span class="nav-item-label">Banking</span>
+        <span class="nav-chevron icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </div>
+
+      <div class="nav-sub-wrapper" data-group="banking">
+        <div class="nav-sub-group">
+          <div class="nav-sub-item" data-id="reconciliation" role="button" tabindex="0">
+            <span class="nav-sub-label">Reconciliation</span>
+          </div>
+          <div class="nav-sub-item active" data-id="cashflow" role="button" tabindex="0" aria-current="page">
+            <span class="nav-sub-label">Cash Flow Analytics</span>
+            <span class="badge-nav" role="status" aria-label="Beta feature">Beta</span>
+          </div>
+          <div class="nav-sub-item" data-id="loanoffers" role="button" tabindex="0">
+            <span class="nav-sub-label">Loan offers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item" data-id="accounting" data-toggle="accounting" role="button" tabindex="0">
+        <span class="nav-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="7" width="20" height="14" rx="2"/>
+            <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+          </svg>
+        </span>
+        <span class="nav-item-label">Accounting</span>
+        <span class="nav-chevron icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </div>
+
+      <div class="nav-item" data-id="reports" data-toggle="reports" role="button" tabindex="0">
+        <span class="nav-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21.21 15.89A10 10 0 118 2.83"/>
+            <path d="M22 12A10 10 0 0012 2v10z"/>
+          </svg>
+        </span>
+        <span class="nav-item-label">Reports</span>
+        <span class="nav-chevron icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+      </div>
+
+    </nav>
+  </aside>
+
+  <!-- ── Main ─────────────────────────────────────────────── -->
+  <main class="main">
+    <div class="page">
+      <header class="page-header" id="page-header"></header>
+    </div>
+  </main>
+
+  <script>
+    const pages = {
+      overview:       { title: 'Overview',                                              beta: false },
+      invoicing:      { title: 'Invoicing',                                             beta: false },
+      expenses:       { title: 'Expenses',                                              beta: false },
+      reconciliation: { title: 'Reconciliation',                                        beta: false },
+      cashflow:       { title: 'Cash Flow Analytics and Forecast Revenue Overview',     beta: true  },
+      loanoffers:     { title: 'Loan offers',                                           beta: false },
+      accounting:     { title: 'Accounting',                                            beta: false },
+      reports:        { title: 'Reports',                                               beta: false },
+    };
+
+    function renderPage(id) {
+      const data = pages[id];
+      if (!data) return;
+      const header = document.getElementById('page-header');
+      header.innerHTML = `
+        <div class="page-title-row">
+          <h1 class="page-title" title="${data.title}">${data.title}</h1>
+          ${data.beta ? `<span class="badge-page badge-nav" role="status" aria-label="Beta feature">Beta</span>` : ''}
+        </div>`;
+    }
+
+    renderPage('cashflow');
+
+    const nav = document.querySelector('.sidebar-nav');
+
+    nav.addEventListener('click', e => {
+      const subItem = e.target.closest('.nav-sub-item');
+      const navItem = e.target.closest('.nav-item');
+
+      if (subItem) {
+        document.querySelectorAll('.nav-sub-item').forEach(el => {
+          el.classList.remove('active');
+          el.removeAttribute('aria-current');
+        });
+        subItem.classList.add('active');
+        subItem.setAttribute('aria-current', 'page');
+        renderPage(subItem.dataset.id);
+        return;
+      }
+
+      if (navItem) {
+        const toggle = navItem.dataset.toggle;
+
+        if (toggle) {
+          const wrapper = document.querySelector(`.nav-sub-wrapper[data-group="${toggle}"]`);
+          const isOpen = navItem.classList.contains('open');
+          navItem.classList.toggle('open', !isOpen);
+          if (wrapper) wrapper.classList.toggle('collapsed', isOpen);
+        } else {
+          document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+          document.querySelectorAll('.nav-sub-item').forEach(el => {
+            el.classList.remove('active');
+            el.removeAttribute('aria-current');
+          });
+          navItem.classList.add('active');
+          renderPage(navItem.dataset.id);
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
